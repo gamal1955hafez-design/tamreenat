@@ -317,6 +317,7 @@ function viewChapter(n){
   var c=chapter(n); if(!c) return viewNotFound();
   if(c.n===2) c.videos=[{t:"شرح الوحدة الثانية كاملة",src:"tamreenat-unit2-720p-63141a67.mp4",poster:"unit2-poster.jpg",dur:"6:17"}];
   if(c.n===3) c.videos=[{t:"شرح الوحدة الثالثة كاملة",src:"tamreenat-unit3-720p-339f1823.mp4",poster:"unit3-poster.jpg",dur:"9:16"}];
+  if(c.n===4) c.videos=[{t:"شرح الوحدة الرابعة كاملة",src:"tamreenat-unit4-720p-c5e218b1.mp4",poster:"unit4-poster.jpg",dur:"13:04"}];
   var pr=chapterProgress(c);
   var h=topbar('course')+'<div class="chead"><div class="wrap"><div class="kicker">الفصل '+c.n+'</div><h1>'+esc(c.title)+'</h1><p>'+esc(c.tagline)+'</p></div></div><div class="wrap"><div class="crumb"><a href="#/course">المقرر</a> ← الفصل '+c.n+'</div>';
   var cv=(c.videos||[]);
