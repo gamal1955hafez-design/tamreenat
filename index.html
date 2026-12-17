@@ -315,6 +315,7 @@ function viewCourse(){
 
 function viewChapter(n){
   var c=chapter(n); if(!c) return viewNotFound();
+  if(c.n===2) c.videos=[{t:"شرح الوحدة الثانية كاملة",src:"tamreenat-unit2-720p-63141a67.mp4",poster:"unit2-poster.jpg",dur:"6:17"}];
   var pr=chapterProgress(c);
   var h=topbar('course')+'<div class="chead"><div class="wrap"><div class="kicker">الفصل '+c.n+'</div><h1>'+esc(c.title)+'</h1><p>'+esc(c.tagline)+'</p></div></div><div class="wrap"><div class="crumb"><a href="#/course">المقرر</a> ← الفصل '+c.n+'</div>';
   var cv=(c.videos||[]);
