@@ -211,6 +211,16 @@ function jget(k,d){ try{ var s=store(k); return s?JSON.parse(s):d; }catch(e){ re
 function jset(k,v){ store(k,JSON.stringify(v)); }
 
 var S = { session: (window.__FORCE_SESSION || jget('tmr.session',null)), progress: jget('tmr.progress',{}), students: jget('tmr.students',[]) };
+/* سجل دخول الطالبات: يُرسل بهدوء ولا يعطّل الدخول إن تعذّر الاتصال */
+var SB_LOG_URL='https://qsaygcxbxpznyylhmdou.supabase.co', SB_LOG_KEY='sb_publishable_6VuUvs-uAh1dORIwG9-5zg_hvZiLcgw';
+function logLogin(nm,cd){
+  try{
+    var body=JSON.stringify({p_name:String(nm||''),p_code:String(cd||'')});
+    var opts={method:'POST',keepalive:true,headers:{'apikey':SB_LOG_KEY,'Content-Type':'application/json'},body:body};
+    if(window.AbortController){ var ac=new AbortController(); opts.signal=ac.signal; setTimeout(function(){ try{ac.abort();}catch(e){} },6000); }
+    fetch(SB_LOG_URL+'/rest/v1/rpc/tmr_login',opts).catch(function(){});
+  }catch(e){}
+}
 function saveSession(){ jset('tmr.session',S.session); }
 function saveProgress(){ jset('tmr.progress',S.progress); }
 function saveStudents(){ jset('tmr.students',S.students); }
@@ -423,7 +433,7 @@ function viewNotFound(){ return topbar('')+'<div class="wrap"><div class="login"
 function viewStudentWelcome(code){
   var mask=parseCode(code);
   if(mask===null) return topbar('')+'<div class="wrap"><div class="login"><h1>الكود غير صحيح</h1><p class="sub">تأكدي من نسخ الرابط كاملًا كما وصل من المسؤولة.</p><a class="btn btn-deep" href="#/login">دخول بكود آخر</a></div></div>'+foot();
-  window.__pendingMask=mask;
+  window.__pendingMask=mask; window.__pendingCode=code;
   return topbar('')+'<div class="wrap"><div class="login"><h1>أهلًا بك</h1><p class="sub">اكتبي اسمك لتظهر به نتائجك داخل المقرر.</p><label class="f">الاسم</label><input type="text" id="in-name" placeholder="اسم الطالبة"><div style="margin-top:16px"><button class="btn btn-deep" data-act="claim">دخول</button></div><p class="hint">هذا الكود يفتح: '+MODS.filter(function(m){return mask&m.bit;}).map(function(m){return m.name;}).join(' · ')+'</p></div></div>'+foot();
 }
 
@@ -438,7 +448,7 @@ function viewAdmin(){
   h+='<div class="panel"><h3 style="font-size:16px;margin-bottom:10px">الطالبات ('+S.students.length+')</h3><div id="st-list">';
   if(!S.students.length) h+='<p class="hint">لا توجد طالبات بعد.</p>';
   S.students.forEach(function(st,i){ h+='<div class="strow"><span class="nm">'+esc(st.name)+'</span><span class="cd">'+esc(st.code)+'</span><span class="acts"><button class="mini" data-act="copy-link" data-i="'+i+'">نسخ الرابط</button><button class="mini danger" data-act="del" data-i="'+i+'">حذف</button></span></div>'; });
-  h+='</div><div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line" data-act="export">نسخ القائمة</button><button class="btn btn-line" data-act="export-csv">تنزيل CSV لإكسل</button><button class="btn btn-line" data-act="reset-progress">تصفير تقدمي</button></div><div id="exp-out"></div></div>';
+  h+='</div><div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-line" data-act="export">نسخ القائمة</button><button class="btn btn-line" data-act="export-csv">تنزيل CSV لإكسل</button><button class="btn btn-line" data-act="reset-progress">تصفير تقدمي</button></div><div style="margin-top:10px"><a class="btn btn-gold" href="admin.html">سجل دخول الطالبات ←</a></div><div id="exp-out"></div></div>';
   h+='<div class="panel" style="margin-top:18px"><h3 style="font-size:16px;margin-bottom:6px">إضافة دفعة طالبات</h3><p class="hint">الصقي الأسماء، اسم في كل سطر (أو مفصولة بفاصلة). الكل هياخد نفس الصلاحيات المختارة في «إضافة طالبة» فوق.</p><textarea id="bulk-names" rows="6" placeholder="مريم أحمد&#10;سلمى محمود&#10;نورهان سيد"></textarea><div style="margin-top:10px"><button class="btn btn-deep" data-act="bulk-add">توليد أكواد للكل</button></div><div id="bulk-out"></div></div>';
   h+='<div class="panel" style="margin-top:18px"><h3 style="font-size:16px;margin-bottom:6px">استيراد قائمة من جهاز آخر</h3><p class="hint">الصقي هنا قائمة مصدّرة من جهاز تاني: «اسم — كود» في كل سطر، أو ملف JSON.</p><textarea id="imp-txt" rows="6" placeholder="مريم أحمد — T1-XXXX-7-XXX"></textarea><div style="margin-top:10px"><button class="btn btn-line" data-act="import-roster">استيراد القائمة</button></div><div id="imp-out"></div></div>';
   h+='</div><div class="notice">ملاحظة مهمة: هذه النسخة تعمل بدون سيرفر. الكود يفتح الأجزاء المسموح بها، والتقدم يُحفظ على جهاز كل طالبة. الحماية الحقيقية بحساب وكلمة مرور تحتاج استضافة على سيرفر أو منصة الجامعة.</div>';
@@ -480,12 +490,12 @@ document.addEventListener('click',function(e){
     var err=document.getElementById('login-err');
     if(!nm.trim()){ if(err) err.textContent='اكتبي الاسم أولًا.'; return; }
     if(mask===null){ if(err) err.textContent='الكود غير صحيح. تأكدي من نسخه كما وصل.'; return; }
-    S.session={name:nm.trim(),perms:maskToPerms(mask)}; saveSession(); location.hash='#/home'; route(); return;
+    S.session={name:nm.trim(),perms:maskToPerms(mask)}; saveSession(); logLogin(nm.trim(),cd); location.hash='#/home'; route(); return;
   }
   if(act==='claim'){
     var nm2=(document.getElementById('in-name')||{}).value||'';
     if(!nm2.trim()){ toast('اكتبي الاسم'); return; }
-    S.session={name:nm2.trim(),perms:maskToPerms(window.__pendingMask)}; saveSession(); location.hash='#/home'; route(); return;
+    S.session={name:nm2.trim(),perms:maskToPerms(window.__pendingMask)}; saveSession(); logLogin(nm2.trim(),window.__pendingCode||''); location.hash='#/home'; route(); return;
   }
   if(act==='tab-student'||act==='tab-admin'){
     var tabs=document.querySelectorAll('.role-tabs button'); tabs.forEach(function(t){ t.classList.toggle('on', t===a); });
