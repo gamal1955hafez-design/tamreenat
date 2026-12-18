@@ -309,7 +309,7 @@ function viewCourse(){
   if(!s.perms.content) return viewLocked('محتوى المقرر');
   var h=topbar('course')+'<div class="wrap"><div class="crumb"><a href="#/home">الرئيسية</a> ← المقرر</div><section class="pad"><div class="sec-head"><h2>فصول المقرر</h2><span class="rule"></span></div><div class="chapters">';
   C.chapters.forEach(function(c){ var pr=chapterProgress(c); h+='<a class="chcard" href="#/c/'+c.n+'"><span class="chnum">'+c.n+'</span><span style="flex:1"><h3>'+esc(c.title)+'</h3><p>'+esc(c.tagline)+'</p><div class="bar"><i style="width:'+pr.pct+'%"></i></div><span class="meta" style="margin-top:6px;display:flex">'+pr.done+' من '+pr.total+' دروس</span></span></a>'; });
-  h+='</div><div class="sec-head" style="margin-top:28px"><h2>الملاحق</h2><span class="rule"></span></div><div class="chapters"><a class="chcard" href="appendix-positions.html"><span class="chnum">م</span><span style="flex:1"><h3>ملحق الأوضاع في التمرينات</h3><p>الأوضاع الأساسية الأصلية والمشتقة والأوضاع ذات التسمية الخاصة، بالنداء على كل وضع، مع فيديوهات توضيحية.</p><span class="meta" style="margin-top:6px;display:flex">فتح الملحق ←</span></span></a>';
+  h+='</div><div class="sec-head" style="margin-top:28px"><h2>الملاحق</h2><span class="rule"></span></div><div class="chapters"><a class="chcard" href="appendix-positions.html"><span class="chnum">م</span><span style="flex:1"><h3>ملحق الأوضاع في التمرينات</h3><p>الأوضاع الأساسية الأصلية والمشتقة والأوضاع ذات التسمية الخاصة، بالنداء على كل وضع، مع فيديوهات توضيحية.</p><span class="meta" style="margin-top:6px;display:flex">فتح الملحق ←</span></span></a><a class="chcard" href="appendix-hoop.html"><span class="chnum">م</span><span style="flex:1"><h3>ملحق أداة الطوق في التمرينات الإيقاعية</h3><p>الخصائص القانونية والمسكات والأوضاع الابتدائية والدورانات والدحرجات والرمي والاستلام والدخول داخل الطوق والأشكال الثمانية والتدرج التعليمي، مع اختبار معرفي.</p><span class="meta" style="margin-top:6px;display:flex">فتح الملحق ←</span></span></a>';
   return h+'</div></section></div>'+foot();
 }
 
@@ -395,7 +395,7 @@ function viewBook(){
   if(!S.session.perms.ebook) return viewLocked('الكتاب الإلكتروني');
   var h=topbar('book')+'<div class="wrap"><div class="crumb"><a href="#/home">الرئيسية</a> ← الكتاب الإلكتروني</div><section class="pad"><div class="sec-head"><h2>نص الكتاب</h2><span class="rule"></span></div><div class="notice">'+esc(C.meta.ebookNote)+'</div><div class="lessons">';
   C.book.forEach(function(b){ h+='<a class="lrow" href="#/book/'+b.n+'"><span class="tick">'+b.n+'</span><span><h4>'+esc(b.title)+'</h4><span class="sub">'+b.sections.length+' عنوانًا فرعيًا</span></span><span class="arrow">‹</span></a>'; });
-  h+='<a class="lrow" href="appendix-positions.html"><span class="tick">م</span><span><h4>ملحق الأوضاع في التمرينات</h4><span class="sub">ملحق في آخر الكتاب · بالنداء على كل وضع</span></span><span class="arrow">‹</span></a>';
+  h+='<a class="lrow" href="appendix-positions.html"><span class="tick">م</span><span><h4>ملحق الأوضاع في التمرينات</h4><span class="sub">ملحق في آخر الكتاب · بالنداء على كل وضع</span></span><span class="arrow">‹</span></a><a class="lrow" href="appendix-hoop.html"><span class="tick">م</span><span><h4>ملحق أداة الطوق في التمرينات الإيقاعية</h4><span class="sub">ملحق في آخر الكتاب · مع اختبار معرفي</span></span><span class="arrow">‹</span></a>';
   return h+'</div></section></div>'+foot();
 }
 
@@ -588,3 +588,4 @@ route();
 </script>
 </body>
 </html>
+
