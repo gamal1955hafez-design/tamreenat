@@ -398,7 +398,7 @@ function viewQuizzes(){
   if(!S.session.perms.quiz) return viewLocked('الاختبارات');
   var h=topbar('quizzes')+'<div class="wrap"><div class="crumb"><a href="#/home">الرئيسية</a> ← الاختبارات</div><section class="pad"><div class="sec-head"><h2>كل الاختبارات</h2><span class="rule"></span></div><div class="lessons">';
   quizLessons().forEach(function(x){ var st=lessonStatus(x.l.id); h+='<a class="lrow '+(st?'done':'')+'" href="#/q/'+x.l.id+'"><span class="tick">'+(st?'✓':'؟')+'</span><span><h4>'+esc(x.l.title)+'</h4><span class="sub">الفصل '+x.c.n+' · '+x.l.quiz.length+' أسئلة'+(st?' · نتيجتك '+st.s+' من '+st.t:'')+'</span></span><span class="arrow">‹</span></a>'; });
-  return h+'</div></section></div>'+foot();
+  h+='</div></section><section class="pad" style="padding-top:0"><div class="sec-head"><h2>امتحانات سابقة</h2><span class="rule"></span></div><div class="lessons"><a class="lrow" href="exam-2022.html"><span class="tick">٢</span><span><h4>امتحان الفصل الدراسي الأول 2021 / 2022</h4><span class="sub">ورقة الامتحان الرسمية كاملة · 40 درجة · تصحيح تلقائي لـ 30 درجة</span></span><span class="arrow">‹</span></a></div></section></div>'+foot();
 }
 
 function viewBook(){
