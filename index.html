@@ -107,6 +107,8 @@ section.pad{padding:34px 0}
 table.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
 table.tbl td,table.tbl th{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
 table.tbl tr:first-child td{background:var(--sand);font-weight:700}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;max-width:100%}
+.tbl-wrap table.tbl{margin:0}
 .videos{display:grid;gap:10px}
 .vrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;text-decoration:none}
 .vrow:hover{border-color:var(--gold)}
@@ -137,6 +139,7 @@ table.tbl tr:first-child td{background:var(--sand);font-weight:700}
 .score{font-size:56px;font-weight:700;color:var(--deep);line-height:1}
 .score small{font-size:18px;color:var(--ink2)}
 .ebook{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start}
+.ebook>*{min-width:0}
 .ebook .toc{position:sticky;top:74px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
 .ebook .toc a{display:block;padding:8px 10px;border-radius:9px;text-decoration:none;font-size:13px;color:var(--ink2)}
 .ebook .toc a:hover,.ebook .toc a.on{background:var(--sand);color:var(--ink)}
@@ -420,7 +423,7 @@ function viewBookChapter(n){
     if(s.h && s.h!=='مقدمة الفصل') h+='<h2>'+esc(s.h)+'</h2>';
     s.blocks.forEach(function(bl){
       if(bl.p) h+='<p>'+esc(bl.p)+'</p>';
-      else if(bl.table){ h+='<table class="tbl">'+bl.table.map(function(r,ri){ return '<tr>'+r.map(function(c){ return (ri===0?'<td><b>'+esc(c)+'</b></td>':'<td>'+esc(c)+'</td>'); }).join('')+'</tr>'; }).join('')+'</table>'; }
+      else if(bl.table){ h+='<div class="tbl-wrap"><table class="tbl">'+bl.table.map(function(r,ri){ return '<tr>'+r.map(function(c){ return (ri===0?'<td><b>'+esc(c)+'</b></td>':'<td>'+esc(c)+'</td>'); }).join('')+'</tr>'; }).join('')+'</table></div>'; }
     });
   });
   return h+'</article></div></section></div>'+foot();
